@@ -1,0 +1,295 @@
+:root{
+  --bg:#0f1113;
+  --card:#0f1720;
+  --muted:#bfc7cc;
+  --accent:#d4a017; /* ذهبي */
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  background: linear-gradient(180deg,#050506 0%, #0e0f11 100%);
+  color:#fff;
+  direction:rtl;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+
+/* --- Header (موحد) --- */
+.header{
+  background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+  backdrop-filter: blur(4px);
+  position:sticky;
+  top:0;
+  z-index:999;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.header .wrap{
+  max-width:1200px;
+  margin:0 auto;
+  padding:12px 18px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo img{
+  width:68px;
+  height:68px;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6), 0 0 0 3px rgba(212,160,23,0.06);
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+}
+.brand .title{ font-weight:700; color:var(--accent); font-size:18px; letter-spacing:0.6px;}
+.brand .subtitle{ color:var(--muted); font-size:12px; margin-top:4px;}
+
+/* Nav */
+.nav{
+  margin-left:auto;
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.nav a{
+  color:var(--muted);
+  text-decoration:none;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:14px;
+  transition: all .18s ease;
+}
+.nav a:hover{ color:#fff; background: rgba(255,255,255,0.03); transform: translateY(-2px);}
+.cta{
+  background: linear-gradient(90deg, var(--accent), #f0c85a);
+  color:#0b0b0b;
+  padding:8px 14px;
+  border-radius:10px;
+  font-weight:700;
+  box-shadow: 0 8px 24px rgba(212,160,23,0.15);
+}
+
+/* --- Banner (الصفحة الرئيسية) --- */
+.banner{
+  max-width:1200px;
+  margin:30px auto;
+  padding:28px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:24px;
+  align-items:center;
+}
+.banner .hero{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.hero h1{ margin:0 0 8px; color:#fff; font-size:28px; }
+.hero p{ color:var(--muted); margin:0 0 16px; font-size:15px; }
+.hero .contact{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.hero .phone{
+  background:var(--glass);
+  border-radius:10px;
+  padding:10px 12px;
+  color:var(--accent);
+  font-weight:700;
+}
+
+/* right side banner image */
+.banner .cover{
+  border-radius:12px;
+  overflow:hidden;
+  height:260px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.banner .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* --- Section titles --- */
+.section{
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 18px;
+}
+.section h2{
+  margin:0 0 18px;
+  color:var(--accent);
+  font-size:20px;
+  letter-spacing:0.6px;
+}
+
+/* --- Products grid --- */
+.products-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap:18px;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: transform .22s ease, box-shadow .22s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* تأثير عند التمرير */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* الصورة داخل الكارد */
+.card .img {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+}
+
+/* تعديل حجم الصورة حسب الجهاز */
+@media (max-width: 768px) {
+  .card {
+    width: 90%;
+    margin: 10px auto;
+  }
+
+  .card .img {
+    height: 40vh; /* 🔹 صغرناها قليلاً عن السابق (من 50vh إلى 40vh) */
+  }
+
+  .card .body {
+    padding: 10px;
+  }
+
+  .card .body h3 {
+    font-size: 14px; /* 🔹 حجم خط أصغر قليلاً */
+  }
+
+  .card .body p {
+    font-size: 12px;
+  }
+}
+
+.card .img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card .body {
+  padding: 12px;
+  text-align: right;
+}
+
+.card .body h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+}
+
+.card .body p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0 12px;
+  min-height: 36px;
+}
+
+/* small meta & contact buttons */
+.card .meta {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.btn-small{
+  font-size:13px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  background:transparent;
+  color:var(--accent);
+  box-shadow: inset 0 -2px 0 rgba(212,160,23,0.06);
+}
+
+/* --- Videos page layout --- */
+.videos-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:center;
+}
+.video-grid{
+  width:100%;
+  max-width:1000px;
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  gap:18px;
+  justify-items:center;
+}
+.video-frame{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.04);
+  background:#000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* make iframes responsive */
+.video-frame iframe{ width:100%; height:100%; border:0; display:block; }
+
+/* --- Footer (موحد) --- */
+.footer{
+  margin-top:40px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.5), rgba(0,0,0,0.45));
+  border-top:1px solid rgba(255,255,255,0.03);
+  padding:22px 12px;
+}
+.footer .wrap{
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  gap:18px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.footer .left{ color:var(--muted); font-size:14px; }
+.footer .links a{ color:var(--muted); margin-left:14px; text-decoration:none; font-weight:600;}
+.footer .phone{ color:var(--accent); font-weight:700;}
+
+/* --- Responsive --- */
+@media (max-width:900px){
+  .banner{ grid-template-columns: 1fr; padding:16px; gap:14px; }
+  .banner .cover{ height:200px; }
+  .logo img{ width:56px; height:56px; }
+}
+@media (max-width:480px){
+  .wrap{ padding:12px; }
+  .nav a{ display:none; }
+  .nav .cta{ display:inline-block; }
+  .card .img{ height:130px; }
+  .footer .wrap{ text-align:center; flex-direction:column; gap:12px; }
+}
